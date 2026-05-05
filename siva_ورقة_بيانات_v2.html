@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva — ورقة بيانات المنتج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --org:   #D4610A;
+    --org2:  #B5500A;
+    --dark:  #1A1A1A;
+    --pale:  #FFF3EB;
+    --light: #FFF8F4;
+    --text:  #1A1A1A;
+    --muted: #555;
+    --line:  #E8D8CE;
+    --red:   #C0392B;
+    --green: #27AE60;
+    --gold:  #D4610A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: #2a2a2a;
+    color: var(--text);
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0,0,0,.35);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; padding: 0; display: block; }
+    .page {
+      width: 210mm; height: 297mm;
+      box-shadow: none;
+      page-break-after: avoid;
+      overflow: hidden;
+    }
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--dark);
+    padding: 16px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0; left: 0;
+    height: 4px;
+    background: var(--org);
+  }
+
+  /* diamond logo */
+  .logo-block { display: flex; align-items: center; gap: 12px; }
+  .logo-diamond-wrap { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-diamond { width: 44px; height: 44px; background: var(--org); transform: rotate(45deg); display: flex; align-items: center; justify-content: center; }
+  .logo-diamond span { transform: rotate(-45deg); font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 16px; color: #fff; letter-spacing: -1px; display: block; }
+  .brand-block { display: flex; flex-direction: column; }
+  .brand-name { font-size: 14pt; font-weight: 900; color: #fff; line-height: 1.2; }
+  .brand-sub  { font-size: 8pt; color: rgba(255,255,255,.6); font-weight: 600; line-height: 1.4; }
+
+  .header-center { text-align: center; }
+  .product-name-main { font-size: 28pt; font-weight: 900; color: var(--org); letter-spacing: -1px; line-height: 1; font-family: 'Cairo', sans-serif; }
+  .product-dn { font-size: 13pt; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: 4px; line-height: 1; margin-bottom: 2px; }
+  .product-ar { font-size: 11pt; font-weight: 700; color: rgba(255,255,255,.7); margin-top: 3px; }
+
+  .header-right { text-align: left; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .badge-alg {
+    background: var(--org);
+    color: #fff;
+    padding: 4px 12px;
+    font-size: 9pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-family: 'Cairo', sans-serif;
+  }
+  .badge-int {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,.25);
+    color: rgba(255,255,255,.65);
+    padding: 3px 10px;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .product-code { font-size: 7.5pt; color: rgba(255,255,255,.35); letter-spacing: 1px; margin-top: 2px; }
+
+  /* ─── ORANGE SUBTITLE BAR ─── */
+  .subtitle-bar {
+    background: var(--org);
+    padding: 7px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .subtitle-ar { font-size: 10pt; font-weight: 800; color: #fff; }
+  .subtitle-en { font-size: 8.5pt; font-weight: 600; color: rgba(255,255,255,.8); font-family: 'Cairo', sans-serif; letter-spacing: 0.5px; }
+
+  /* ─── MAIN CONTENT ─── */
+  .content { padding: 14px 24px 12px; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+
+  /* ─── TWO-COL TOP ─── */
+  .top-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+
+  .section-title {
+    font-size: 8pt;
+    font-weight: 900;
+    color: var(--org);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--org);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-title::before {
+    content: '';
+    width: 12px; height: 12px;
+    background: var(--org);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* description card */
+  .desc-card { background: var(--light); border: 1px solid var(--line); padding: 10px 12px; border-right: 3px solid var(--org); }
+  .desc-text { font-size: 8.5pt; color: var(--text); line-height: 1.85; font-weight: 500; }
+
+  /* features list */
+  .feat-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .feat-list li { display: flex; align-items: flex-start; gap: 7px; font-size: 8pt; color: var(--text); line-height: 1.6; font-weight: 600; }
+  .feat-list li::before { content: '◆'; color: var(--org); font-size: 7pt; margin-top: 2px; flex-shrink: 0; }
+
+  /* ─── PRODUCT INFO TABLE ─── */
+  .info-table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .info-table tr { border-bottom: 1px solid var(--line); }
+  .info-table tr:last-child { border-bottom: none; }
+  .info-table td { padding: 5px 8px; }
+  .info-table td:first-child { background: var(--pale); font-weight: 800; color: var(--dark); width: 40%; }
+  .info-table td:last-child { color: var(--muted); font-weight: 600; }
+
+  /* ─── THREE-COL SPECS ─── */
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* spec cards */
+  .spec-card { border: 1px solid var(--line); overflow: hidden; }
+  .spec-card-head { background: var(--dark); color: #fff; padding: 5px 10px; font-size: 8pt; font-weight: 800; }
+  .spec-card-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dashed var(--line); font-size: 7.5pt; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-label { color: var(--muted); font-weight: 600; }
+  .spec-value { font-weight: 900; color: var(--org); font-size: 9pt; }
+  .spec-unit  { font-size: 7pt; color: var(--muted); font-weight: 600; }
+
+  /* highlighted spec */
+  .spec-highlight {
+    background: var(--org);
+    color: #fff;
+    border-radius: 0;
+    padding: 6px 10px;
+    text-align: center;
+    margin: 4px 0;
+  }
+  .spec-highlight .val { font-size: 18pt; font-weight: 900; line-height: 1; }
+  .spec-highlight .lbl { font-size: 7pt; opacity: .8; margin-top: 2px; }
+
+  /* ─── APPLICATION STEPS ─── */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .step-card { border: 1px solid var(--line); padding: 8px 7px; text-align: center; position: relative; }
+  .step-num { width: 22px; height: 22px; background: var(--org); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9pt; font-weight: 900; margin: 0 auto 6px; }
+  .step-text { font-size: 7.5pt; font-weight: 700; color: var(--text); line-height: 1.6; }
+
+  /* ─── SURFACES / LIMITATIONS ─── */
+  .two-col-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .dot-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .dot-list li { display: flex; align-items: flex-start; gap: 7px; font-size: 8pt; color: var(--text); line-height: 1.6; font-weight: 600; }
+  .dot-green::before { content: '●'; color: var(--green); font-size: 8pt; margin-top: 1px; flex-shrink: 0; }
+  .dot-red::before   { content: '●'; color: var(--red);   font-size: 8pt; margin-top: 1px; flex-shrink: 0; }
+  .dot-org::before   { content: '●'; color: var(--org);   font-size: 8pt; margin-top: 1px; flex-shrink: 0; }
+
+  /* ─── SAFETY BANNER ─── */
+  .safety-bar {
+    background: var(--pale);
+    border-top: 2px solid var(--org);
+    padding: 8px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .safety-title { font-size: 8pt; font-weight: 900; color: var(--org); white-space: nowrap; }
+  .safety-text  { font-size: 7.5pt; color: var(--muted); line-height: 1.7; font-weight: 500; flex: 1; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--dark);
+    padding: 9px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .footer-left  { font-size: 7.5pt; color: rgba(255,255,255,.45); line-height: 1.7; font-weight: 500; }
+  .footer-right { font-size: 7.5pt; color: rgba(255,255,255,.45); text-align: left; line-height: 1.7; font-weight: 500; }
+  .footer-brand { font-size: 10pt; font-weight: 900; color: var(--org); letter-spacing: 1px; }
+
+  /* norm badge */
+  .norm-badge {
+    display: inline-block;
+    background: var(--org);
+    color: #fff;
+    padding: 2px 8px;
+    font-size: 7pt;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .alg-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--dark);
+    color: var(--org);
+    padding: 3px 8px;
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border: 1.5px solid var(--org);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <!-- RIGHT: logo -->
+    <div class="logo-block">
+      <div class="logo-diamond-wrap">
+        <div class="logo-diamond"><span>DK</span></div>
+      </div>
+      <div class="brand-block">
+        <div class="brand-name">شركة دنحاوي وقاسم</div>
+        <div class="brand-sub">لتقنيات البناء الحديث</div>
+      </div>
+    </div>
+
+    <!-- CENTER: product name -->
+    <div class="header-center">
+      <div class="product-dn"></div>
+      <div class="product-name-main">SIVA</div>
+      <div class="product-ar">جبص الجدران — ألشي</div>
+    </div>
+
+    <!-- LEFT: badges -->
+    <div class="header-right">
+      <div class="badge-alg">ALG · NORME ALGÉRIENNE</div>
+      <div class="badge-int">داخلي فقط · Interior Only</div>
+      <div class="product-code">Enduit de Plâtre · Gypsum Wall Plaster</div>
+    </div>
+  </div>
+
+  <!-- ═══ SUBTITLE BAR ═══ -->
+  <div class="subtitle-bar">
+    <div class="subtitle-ar">مونة جبصية متعددة الاستخدامات — للجدران والأسقف الداخلية</div>
+    <div class="subtitle-en">Hydraulic Multi-Purpose Gypsum Mortar — Interior Walls & Ceilings</div>
+  </div>
+
+  <!-- ═══ CONTENT ═══ -->
+  <div class="content">
+
+    <!-- TOP ROW: description + product info -->
+    <div class="top-row">
+
+      <!-- Description + features -->
+      <div>
+        <div class="section-title">وصف المنتج</div>
+        <div class="desc-card">
+          <div class="desc-text">
+            Siva مونة جبصية مسبقة الخلط، مكوّنة من مواد رابطة وإضافات كيميائية خاصة تحسّن قابلية الدهن وأداءها التقني. مناسبة للتطبيق اليدوي والميكانيكي على الجدران والأسقف الداخلية، تُعطي سطحاً أملساً ومستوياً.
+          </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <div class="section-title">المزايا والخصائص</div>
+          <ul class="feat-list">
+            <li>التصاق عالي على الطوب والخرسانة والبلوك</li>
+            <li>نفاذية لبخار الماء — تتنفس الجدران بشكل طبيعي</li>
+            <li>متانة وصلابة عالية بعد الجفاف</li>
+            <li>اقتصادي في الاستهلاك وسهل التطبيق</li>
+            <li>جاهز للدهان بعد 24 ساعة من التطبيق</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Product info -->
+      <div>
+        <div class="section-title">معلومات المنتج</div>
+        <table class="info-table">
+          <tr><td>الأساس الكيميائي</td><td>مسحوق جبص + إضافات كيميائية خاصة</td></tr>
+          <tr><td>المظهر / اللون</td><td>مسحوق أبيض</td></tr>
+          <tr><td>التعبئة</td><td>كيس 25 كغ (رافية أو ورق)</td></tr>
+          <tr><td>مدة الصلاحية</td><td>12 شهراً في عبوته الأصلية المغلقة</td></tr>
+          <tr><td>التخزين</td><td>مكان جاف بعيد عن الشمس المباشرة والصقيع</td></tr>
+          <tr><td>المعيار / الفئة</td><td>
+            <span class="alg-stamp">ALG</span>
+          </td></tr>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- THREE-COL TECHNICAL DATA -->
+    <div>
+      <div class="section-title">البيانات الفنية</div>
+      <div class="three-col">
+
+        <!-- Mixing -->
+        <div class="spec-card">
+          <div class="spec-card-head">الخلط والكميات</div>
+          <div class="spec-card-body">
+            <div class="spec-highlight">
+              <div class="val">4.7 <span style="font-size:12pt">لتر</span></div>
+              <div class="lbl">ماء لكل كيس 25 كغ</div>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">الاستهلاك</span>
+              <span><span class="spec-value">18</span> <span class="spec-unit">كغ/م²/سم</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">كثافة المونة الطازجة</span>
+              <span><span class="spec-value">1.9</span> <span class="spec-unit">كغ/لتر</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">وقت الخلط</span>
+              <span><span class="spec-value">3–5</span> <span class="spec-unit">دقيقة</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">سرعة الخلاط</span>
+              <span><span class="spec-value">~300</span> <span class="spec-unit">د/دقيقة</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timing -->
+        <div class="spec-card">
+          <div class="spec-card-head">أوقات العمل</div>
+          <div class="spec-card-body">
+            <div class="spec-highlight">
+              <div class="val">15 <span style="font-size:12pt">مم</span></div>
+              <div class="lbl">أقصى سماكة بطبقة واحدة</div>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">وقت الاستخدام المفيد</span>
+              <span><span class="spec-value">5</span> <span class="spec-unit">دقائق</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">درجة حرارة التطبيق</span>
+              <span><span class="spec-value">+5</span> <span class="spec-unit">إلى +35°م</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">جاهز للدهان</span>
+              <span><span class="spec-value">24</span> <span class="spec-unit">ساعة</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mechanical -->
+        <div class="spec-card">
+          <div class="spec-card-head">الخصائص الميكانيكية</div>
+          <div class="spec-card-body">
+            <div class="spec-highlight">
+              <div class="val">3.6 <span style="font-size:12pt">N/mm²</span></div>
+              <div class="lbl">مقاومة الضغط (28 يوم)</div>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">مقاومة الضغط (7 يوم)</span>
+              <span><span class="spec-value">1.2</span> <span class="spec-unit">N/mm²</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">التصاق / طوب</span>
+              <span><span class="spec-value">≥ 0.35</span> <span class="spec-unit">N/mm²</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">التصاق / خرسانة</span>
+              <span><span class="spec-value">≥ 0.39</span> <span class="spec-unit">N/mm²</span></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">التصاق / بلوك</span>
+              <span><span class="spec-value">≥ 0.42</span> <span class="spec-unit">N/mm²</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STEPS + SURFACES -->
+    <div class="two-col-bottom">
+
+      <!-- Application steps -->
+      <div>
+        <div class="section-title">طريقة التطبيق</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">١</div>
+            <div class="step-text">نظّف السطح وأزل الأجزاء غير المتماسكة والزيوت والغبار</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٢</div>
+            <div class="step-text">تأكد من جفاف السطح وخلوّه من الرطوبة والأتربة قبل التطبيق</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٣</div>
+            <div class="step-text">اخلط الكيس مع 4.7 لتر ماء بخلاط كهربائي أو يدوياً 3–5 دقائق حتى تجانس المزيج</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٤</div>
+            <div class="step-text">افرد المونة بالمالج أو الرش حتى السماكة المطلوبة (≤15مم)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surfaces + limitations -->
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div>
+          <div class="section-title">الأسطح المناسبة</div>
+          <ul class="dot-list">
+            <li class="dot-green">خرسانة ومونة إسمنتية</li>
+            <li class="dot-green">طوب وبلوك إسمنتي</li>
+            <li class="dot-green">جدران مبنية حديثاً وقديمة (بعد تنظيف)</li>
+            <li class="dot-org">الأسطح الملساء: يُنصح بعمل طبقة ربط أولاً</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-title">لا يُستخدم على</div>
+          <ul class="dot-list">
+            <li class="dot-red">الأسطح الخارجية المعرّضة للأمطار والرطوبة</li>
+            <li class="dot-red">الأسطح الأفقية الملامسة للماء المستديم</li>
+            <li class="dot-red">الأسطح المطلية بالزيت أو الدهانات القديمة</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ═══ SAFETY BAR ═══ -->
+  <div class="safety-bar">
+    <div class="safety-title">⚠ السلامة والصحة</div>
+    <div class="safety-text">
+      يحتوي على مواد قلوية — تجنّب ملامسة العينين والجلد. ارتدِ قفازات ونظارات واقية أثناء التطبيق.
+      في حالة الملامسة: اغسل فوراً بكميات وفيرة من الماء. احفظ بعيداً عن متناول الأطفال.
+      للمزيد من المعلومات، راجع صحيفة بيانات السلامة (MSDS).
+    </div>
+    <div style="text-align:left; flex-shrink:0;">
+      <div style="font-size:7pt; color:var(--org); font-weight:900; letter-spacing:1px;">نُظّف الأدوات</div>
+      <div style="font-size:7pt; color:var(--muted);">بالماء فوراً بعد الاستخدام</div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-brand">SIVA</div>
+      <div>جبص الجدران الهيدروليكي · صُنع في سوريا</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:7pt; color:rgba(255,255,255,.3); letter-spacing:2px;">MADE IN SYRIA</div>
+      <div style="width:40px; height:2px; background:var(--org); margin:4px auto;"></div>
+      <div style="font-size:7pt; color:rgba(255,255,255,.3);">v1.0 · 2025</div>
+    </div>
+    <div class="footer-right">
+      <div>شركة دنحاوي وقاسم لتقنيات البناء الحديث</div>
+      <div>المدينة الصناعية بحسياء — حمص، سوريا</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
